@@ -24,29 +24,29 @@ section{scroll-margin-top:18px;margin-bottom:40px}.section-intro{padding:1.3rem 
 <main id="main" class="wrap">
 <!-- Edit the public copy in this HTML. The checkout configuration is near the end. -->
 <div class="hero" id="top">
-<div class="panel hero-copy"><span class="label">OneKey Audio · VST3 instrument</span><h1>TuneOut</h1><p class="lead">Turn On, Drop In, TuneOut.</p><p>Build a synth from gears. Let the notes settle into just intonation, bend the sound with FM, or make a delay repeat in elevenths of a bar.</p><div class="actions"><a class="button primary" href="#watch">Watch the promo</a><a class="button" href="#lab">Play the sandbox ↓</a></div></div>
+<div class="panel hero-copy"><span class="label">OneKey Audio · VST3 instrument</span><h1>TuneOut</h1><p class="lead">Turn On, Drop In, TuneOut.</p><p>Microtonal gear based FM synth</p><div class="actions"><a class="button primary" href="#watch">Watch the promo</a><a class="button" href="#lab">Play the sandbox ↓</a></div></div>
 <article id="watch" class="panel watch" aria-labelledby="watchTitle"><span class="label">OneKey Sounding</span><h2 id="watchTitle">Watch TuneOut</h2><div class="player" id="player"><button class="poster" type="button" id="loadVideo"><span>▶ Play the promo</span></button></div><p><a href="https://www.youtube.com/watch?v=wPiRGqrFNJc" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
 </div>
 
 <section id="lab" aria-labelledby="labTitle">
-<div class="panel section-intro"><h2 id="labTitle">Sound lab</h2><p>Start with a gear and follow the sound from the crank to tuning, envelopes, FM and echoes.</p></div>
+<div class="panel section-intro"><h2 id="labTitle">Sound lab</h2><p>Turn the crank, make a sound.</p></div>
 <div class="audio-bar"><span class="readout" id="audioStatus" role="status">Sound is off. Choose a demo to start.</span><button class="global-stop" id="stopAll" type="button" disabled>Stop audio</button></div>
 <div class="labs">
 
 <article class="panel demo" id="gearSandbox">
 <div><span class="label">01 / GEARS</span><h3>Start with one gear</h3></div>
-<p>Start with a single gear. Touch the crank to start audio, then drag it through one full turn to hear a click. Add a gear and the tooth ratio sets how many times it turns for every turn of the root. Speed up the motor to hear those rhythms become pitches.</p>
-<div class="display"><canvas id="gearCanvas" width="960" height="440" tabindex="0" aria-label="Brass gear train and crank. Touch the crank to start audio. Use left and right arrow keys to turn it."></canvas><p class="scope-hint">Touch the crank to start sound at 0 Hz. Drag to turn it, or use the arrow keys.</p><output class="readout" id="gearStatus"></output></div>
+<p>Everytime a gear turns once you hear a click - speed it up and it becomes a note. Then you can start having fun!</p>
+<div class="display"><canvas id="gearCanvas" width="960" height="440" tabindex="0" aria-label="Brass gear train and crank. Turn the crank to hear the gears. Use left and right arrow keys to turn it or speed up the motor."></canvas><p class="scope-hint">Touch the crank to start sound at 0 Hz. Drag to turn it, or use the arrow keys.</p><output class="readout" id="gearStatus"></output></div>
 <div class="gear-edit"><button type="button" id="addGear">Add gear</button><button type="button" id="removeGear" disabled>Remove gear</button></div>
 <div class="controls" id="gearRatioControls" hidden><label id="gear2Control" hidden>Gear 2 ratio<select id="gearRatio2"></select></label><label id="gear3Control" hidden>Gear 3 ratio<select id="gearRatio3"></select></label></div>
 <label>Motor frequency <output id="gearHzOut" for="gearHz">0.0 Hz</output><input id="gearHz" type="range" min="0" max="440" step=".1" value="0"></label>
-<div class="playrow"><label class="check"><input id="gearAuto" type="checkbox"> Run the motor</label></div>
-<a class="next-demo" href="#tune">From ratios to chords →</a>
+<div class="playrow"><label class="check"><input id="gearAuto" type="checkbox"> MOTOR ON </label></div>
+<a class="next-demo" href="#tune">....From ratios to chords....</a>
 </article>
 
 <article class="panel demo" id="tune">
 <div><span class="label">02 / JUST INTONATION</span><h3>Tune a chord with ratios</h3></div>
-<p>The gear train uses ratios to set pitch. Just intonation does the same thing for the notes of a chord. Build a chord, then switch from equal temperament to hear how ratios like 5:4 and 3:2 change the beating.</p>
+<p>The gear train uses ratios to set pitch. These are mathmatically perfectly in tune with the other gears and called "Just intonation". We can extend that to chords. Build a chord, then switch from equal temperament to hear how ratios like 5:4 and 3:2 stop sounding chorussy and "Lock-In".</p>
 <div class="display"><div class="keys" id="keys" aria-label="Toggle notes over the chord root"></div><div class="ratio-list" id="ratios"></div></div>
 <div class="controls"><label>Chord root<select id="root"><option value="48">C</option><option value="50">D</option><option value="52">E</option><option value="53">F</option><option value="55">G</option><option value="57">A</option><option value="59">B</option></select></label><label>Voicing<select id="chord"><option value="major">Major</option><option value="minor">Minor</option><option value="dominant">Dominant 7</option><option value="sus">Sus4</option><option value="custom">Custom</option></select></label></div>
 <div class="playrow"><button type="button" data-play="tune" aria-pressed="false">Play chord</button><button type="button" id="just" aria-pressed="false">Adaptive just intonation</button></div>
@@ -54,16 +54,16 @@ section{scroll-margin-top:18px;margin-bottom:40px}.section-intro{padding:1.3rem 
 </article>
 
 <article class="panel demo edo-demo" id="edo">
-<div><span class="label">02 / Microtonal tuning</span><h3>More notes between C and C</h3></div>
-<p>Equal divisions of the octave, or EDO, split each octave into even steps. The top row is the familiar chromatic scale. The rows below add pitches between its notes. Tap any key to play a major chord rooted at that pitch. A ^ marks one extra step above a named pitch. The last C is an octave higher.</p>
+<div><span class="label">02 / Microtonal tuning</span><h3>Notes between notes, Chords between Chords...C</h3></div>
+<p>Equal divisions of the octave, or EDO, split each octave into even steps. The top row is the familiar chromatic scale. The rows below add pitches between its notes. Tap any key to play a major chord rooted at that pitch. A ^indicates one extra microtonal step above a named pitch. The last C is an octave higher.</p>
 <div class="display" id="edoRows"></div>
 <output class="readout" id="edoReadout" aria-live="polite">Try C in each row, then try C^, the first step above C.</output>
-<a class="next-demo" href="#aux">Give the chord a shape →</a>
+<a class="next-demo" href="#aux">Give your sound a shape with ADSLR...</a>
 </article>
 
 <article class="panel demo" id="aux">
 <div><span class="label">03 / ADSLR &amp; RATIO DELAY</span><h3>Shape a note and its echoes</h3></div>
-<p>Hold to hear the attack and decay, then the repeating sustain shape. Let go to hear the release and any remaining echoes. Both the loop and the delay follow the same tempo.</p>
+<p>Hold to hear full enveloope including Sustain Loop and delays.</p>
 <div class="display">
 <canvas width="960" height="238" id="auxGraph" tabindex="0" aria-label="Volume ADSLR and delay graph" aria-describedby="auxGestures auxKeys"></canvas>
 <output class="readout" id="envelopeReadout"></output>
@@ -85,7 +85,7 @@ section{scroll-margin-top:18px;margin-bottom:40px}.section-intro{padding:1.3rem 
 
 <article class="panel demo" id="equation">
 <div><span class="label">04 / FM</span><h3>Explore FM equations</h3></div>
-<p>A sustain loop repeats a shape while you hold a note. In FM synthesis, one oscillator can bend another fast enough to change its tone. This explorer isolates the curve that shapes that bend. Switch FM on to hear a 440 Hz sine modulator bend a 440 Hz carrier through the selected equation. Move Equation input to change the carrier frequency at the center of the FM sweep.</p>
+<p>A sustain loop repeats the volume or other modulation in the sustain section of the envelope. In FM synthesis, one oscillator can bend another fast enough to change its tone. This explorer isolates the curve that shapes that bend. Switch FM on to hear a 440 Hz sine modulator bend a 440 Hz carrier through the selected equation. Move Equation input to change the carrier frequency at the center of the FM sweep.</p>
 <div class="controls"><label>FM equation<select id="eq"></select></label><label>Index<select id="eqAmount"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select></label></div>
 <div class="display"><canvas id="fmGraph" width="480" height="154" aria-label="Equation input versus carrier frequency"></canvas><output class="readout" id="fmReadout"></output></div>
 <label>Equation input<input id="eqInput" type="range" min="0" max="256" value="192"></label>
