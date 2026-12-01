@@ -29,6 +29,60 @@ section{scroll-margin-top:18px;margin-bottom:40px}.section-intro{padding:1.3rem 
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feature{padding:1.2rem 1.25rem}.feature h3{font-size:1.24rem;color:var(--mint);margin-bottom:.5rem}.feature p{font-size:.9rem;color:var(--dim)}.watch-buy{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.watch,.buy{padding:1.3rem 1.5rem}.watch p,.buy p{margin:.7rem 0;color:var(--dim)}.player{aspect-ratio:16/9;background:#07130d;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;margin-top:1rem}.player iframe{width:100%;height:100%;border:0}.poster{width:100%;height:100%;display:grid;place-items:center;border:0;background:radial-gradient(ellipse at 48% 44%,#214d35,#081510 65%);border-radius:0}.poster span{background:#07130d;border:1px solid var(--mint);border-radius:7px;padding:.6rem 1rem}.price{font-size:clamp(2.4rem,6vw,4.1rem);color:var(--mint);font-weight:800;letter-spacing:-.065em;line-height:1;margin-top:.75rem}.price span{font:1rem var(--mono);letter-spacing:0;color:var(--dim)}.checkout{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0 .4rem}.checkout button,.checkout a{font-weight:690}.checkoutStatus{font-size:.85rem}.support{display:flex;flex-wrap:wrap;gap:10px}.support a{font-size:.86rem}.global-stop{font-size:.8rem}.audio-bar{display:flex;gap:.65rem;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.5rem .75rem;margin-bottom:12px;border:1px solid var(--line);border-radius:7px;background:var(--ink)}footer{background:#08120d;border-top:1px solid var(--line);padding:1.4rem 0;color:var(--dim)}footer .wrap{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;justify-content:space-between}footer strong{color:var(--mint)}.check{font-size:.85rem;display:flex;align-items:center;gap:.45rem}#gearCanvas{cursor:grab}#gearCanvas:active{cursor:grabbing}#eqDesc{min-height:3.7em}#gearHzOut{color:var(--mint);font-family:var(--mono)}[hidden]{display:none!important}
 .gear-edit{display:flex;flex-wrap:wrap;gap:.45rem}.next-demo{align-self:flex-start;font-size:.9rem;font-weight:660}.hero .watch{scroll-margin-top:16px;padding:0;overflow:hidden}.watch-heading{padding:1.3rem 1.5rem}.hero .watch p{margin:.7rem 1.5rem}.hero .watch .player{position:relative;width:100%;margin:0;border:0;border-radius:0}.hero .watch .player iframe{position:absolute;inset:0}.purchase{max-width:620px}.edo-demo{grid-column:1/-1}.edo-row{margin:.35rem 0 .55rem;min-width:0}.edo-row h4{margin:0 0 .4rem;font:700 .82rem var(--mono);color:var(--mint)}.edo-scroll{overflow-x:auto;padding:.25rem .16rem .55rem}.edo-keys{display:grid;grid-template-columns:repeat(var(--steps),minmax(2.15rem,1fr));gap:3px}.edo-keys button{font: .78rem/1 var(--mono);min-height:42px;padding:.32rem .12rem;border-top-color:#5f9376}.edo-keys .micro{color:#b8f5f2;background:#102922;border-top-color:#36dce5}.edo-keys [aria-pressed=true]{color:#06130a;background:var(--mint)}.edo-keys button:last-child{border-right:2px solid var(--amber)}@media(max-width:760px){.wrap{width:calc(100% - 24px)}.hero,.watch-buy,.labs{grid-template-columns:1fr}.hero{padding:32px 0}.stage{min-height:210px}.features{grid-template-columns:1fr}.nav{gap:.55rem}.nav a{font-size:.78rem}.section-intro{padding:1.1rem}.demo{padding:1.05rem}.keys button{font-size:.68rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 #aux,#equation{grid-column:1/-1}.adslr-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.adslr-controls fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:8px;padding:.75rem;display:grid;gap:.75rem;align-content:start}.adslr-controls legend{color:var(--mint);padding:0 .4rem;font-weight:650}.adslr-controls button[aria-pressed=true]{background:var(--mint);color:#07130c;border-color:var(--mint)}#holdAdslr{touch-action:none;user-select:none}#auxGraph{height:238px;cursor:crosshair}#auxGraph:focus-visible{outline:1px solid var(--mint);outline-offset:3px}@media(max-width:720px){.adslr-controls{grid-template-columns:1fr}}
+
+/* Page rhythm and responsive demo layouts */
+:root{--panel-padding:clamp(1.25rem,3.1vw,2.25rem);--row-gap:clamp(.9rem,2vw,1.35rem)}
+body{font-size:17px;line-height:1.6}
+h1{font-size:clamp(3.4rem,10vw,8rem);font-weight:750}
+h2,h3{font-weight:590;line-height:1.15;letter-spacing:-.025em}
+.hero{padding:clamp(1.25rem,4vw,3.5rem) 0 0;gap:var(--row-gap);margin-bottom:var(--row-gap)}
+.hero-copy{padding:clamp(1.4rem,4.5vw,3.4rem)}
+.hero-copy .lead{font-weight:560}
+.hero-copy p:last-of-type{max-width:none;font-size:clamp(1.06rem,1.65vw,1.2rem)}
+.watch-heading,.section-intro,.demo,.buy,.specs{padding:var(--panel-padding)}
+.hero .watch p{margin:.85rem var(--panel-padding)}
+section{margin-bottom:var(--row-gap)}
+.section-intro{margin-bottom:var(--row-gap);justify-content:flex-start}
+.section-intro p,.demo p{max-width:none;font-size:1rem}
+.audio-bar{margin-bottom:var(--row-gap);padding:.65rem 1rem}
+.labs{grid-template-columns:minmax(0,1fr);gap:var(--row-gap)}
+.demo{gap:.95rem}
+.demo h3{font-size:clamp(1.35rem,3vw,1.85rem)}
+.display{padding:clamp(.6rem,1.6vw,1rem)}
+.playrow{margin-top:0;gap:.55rem}
+.controls label{font-size:.93rem}
+.scope-hint,.demo p.scope-hint{font-size:.82rem}
+.button,.next-demo,.checkout button,.checkout a{font-weight:560}
+.next-demo{margin-top:.1rem}
+#eqDesc{min-height:0}
+.demo-workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--row-gap);align-items:start}
+.demo-workspace > *{min-width:0}
+.demo-settings{display:grid;gap:.8rem}
+.demo-settings > label{font-size:.93rem}
+.purchase{max-width:none}
+.buy-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--row-gap);align-items:center}
+.buy-layout > div:last-child{border-left:1px solid var(--line);padding-left:var(--row-gap)}
+.buy .price{font-weight:650;letter-spacing:-.04em}
+.specs{display:grid;gap:var(--row-gap)}
+.specs h3{margin-bottom:.4rem}
+.specs p,.specs dd{color:var(--dim)}
+.spec-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--row-gap)}
+.spec-columns > div{min-width:0;border-top:1px solid var(--line);padding-top:1rem}
+.spec-list{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:.55rem 1rem}
+.spec-list dt{font-weight:560}
+.spec-list dd{margin:0;overflow-wrap:anywhere}
+.purchase{margin-top:clamp(1.4rem,3vw,2.5rem)}
+#specs{margin-bottom:clamp(1.4rem,3vw,2.5rem)}
+@media(max-width:760px){
+  .demo-workspace,.buy-layout,.spec-columns{grid-template-columns:minmax(0,1fr)}
+  .buy-layout > div:last-child{border-left:0;border-top:1px solid var(--line);padding:1rem 0 0}
+  .specs code{overflow-wrap:anywhere}
+}
+@media(max-width:440px){
+  .spec-list{grid-template-columns:minmax(0,1fr);gap:.2rem}
+  .spec-list dd+dt{margin-top:.5rem}
+}
+
 </style>
 </head>
 <body>
@@ -51,20 +105,28 @@ section{scroll-margin-top:18px;margin-bottom:40px}.section-intro{padding:1.3rem 
 <div><span class="label">01 / GEARS</span><h3>Go on...turn the crank...</h3></div>
 <p>Every time the gear turns once, it clicks. If it clicks once a second you hear seperate clicks. Increase the speed of the motor with the arrow keys or mouse and the clicks become a single note.
 Click Add Gear and it will add one  with half as many teeth (2:1 ratio) and that gear will click twice as fast.. Try different gear combos at different speeds to see how they will work in the app.</p>
+<div class="demo-workspace">
 <div class="display"><canvas id="gearCanvas" width="960" height="440" tabindex="0" aria-label="Brass gear train and crank. Touch the crank to start audio. Use left and right arrow keys to turn it."></canvas><p class="scope-hint">Turn the crank to hear the gears.</p><output class="readout" id="gearStatus"></output></div>
+<div class="demo-settings">
 <div class="gear-edit"><button type="button" id="addGear">Add gear</button><button type="button" id="removeGear" disabled>Remove gear</button></div>
 <div class="controls" id="gearRatioControls" hidden><label id="gear2Control" hidden>Gear 2 ratio<select id="gearRatio2"></select></label><label id="gear3Control" hidden>Gear 3 ratio<select id="gearRatio3"></select></label></div>
 <label>SPEED <output id="gearHzOut" for="gearHz">0.0 Hz</output><input id="gearHz" type="range" min="0" max="440" step=".1" value="0"></label>
 <div class="playrow"><label class="check"><input id="gearAuto" type="checkbox"> Turn Me On!</label></div>
+</div>
+</div>
 <a class="next-demo" href="#tune">From ratios to chords →</a>
 </article>
 
 <article class="panel demo" id="tune">
 <div><span class="label">02 / JUST INTONATION (JI)</span><h3>Tune your chords with ratios!</h3></div>
 <p>JUST like the gears used to make a single tone, TuneOut expands this to all notes on your keyboard creating "Locked In" chords that DO NOT DRIFT. Pick some notes to make a chord then click JI button to hear the notes lock together..</p>
+<div class="demo-workspace">
 <div class="display"><div class="keys" id="keys" aria-label="Toggle notes over the chord root"></div><div class="ratio-list" id="ratios"></div></div>
+<div class="demo-settings">
 <div class="controls"><label>Chord root<select id="root"><option value="48">C</option><option value="50">D</option><option value="52">E</option><option value="53">F</option><option value="55">G</option><option value="57">A</option><option value="59">B</option></select></label><label>Voicing<select id="chord"><option value="major">Major</option><option value="minor">Minor</option><option value="dominant">Dominant 7</option><option value="sus">Sus4</option><option value="custom">Custom</option></select></label></div>
 <div class="playrow"><button type="button" data-play="tune" aria-pressed="false">Play chord</button><button type="button" id="just" aria-pressed="false">JI on</button></div>
+</div>
+</div>
 <a class="next-demo" href="#edo">Try smaller steps in the octave →</a>
 </article>
 
@@ -84,7 +146,7 @@ Click Add Gear and it will add one  with half as many teeth (2:1 ratio) and that
 <output class="readout" id="envelopeReadout"></output>
 <output class="readout" id="delayReadout"></output>
 <div class="scope-hint" id="auxGestures">Drag the gold circles to shape the note and its sustain loop. The faint curves are echoes. Drag DLY sideways for time or vertically for echo volume. Mousewheel over DLY for mix, Ctrl-scroll for high-pass, or Alt-scroll for low-pass.</div>
-<div class="scope-hint" id="auxKeys">]].</div>
+<div class="scope-hint" id="auxKeys">Keyboard: focus the graph, use [ and ] to choose a point, then use the arrow keys to move it.</div>
 </div>
 <div class="playrow"><button type="button" id="holdAdslr" aria-pressed="false">LISTEN</button><span class="scope-hint">It will sound nice.</span></div>
 <div class="adslr-controls">
@@ -117,7 +179,50 @@ Click Add Gear and it will add one  with half as many teeth (2:1 ratio) and that
 
 
 <section class="purchase" aria-label="Buy TuneOut">
-<article id="buy" class="panel buy"><span class="label">One-time purchase</span><h2>Get TuneOut</h2><div class="price">69 <span>CAD</span></div><p>Gear synthesis, adaptive tuning, fractional delays and detached visuals in a VST3 for Windows and Linux x64. Check that your DAW hosts VST3 instruments.</p><div class="checkout" id="paymentOptions"><button type="button" id="stripe" disabled>Pay with Stripe</button><button type="button" id="paypal" disabled>Pay with PayPal</button></div><p class="checkoutStatus" id="checkoutStatus" role="status">Checkout opens at launch.</p><div class="support"><a id="guide" hidden>Operation manual ↗</a><a id="support" hidden>Contact OneKey Audio</a></div></article>
+<article id="buy" class="panel buy buy-layout"><div><span class="label">One-time purchase</span><h2>Get TuneOut</h2><p>Gear synthesis, adaptive tuning, fractional delays and detached visuals in a VST3 for Windows and Linux x64. Check that your DAW hosts VST3 instruments.</p><a href="#specs">System requirements and synth specs ↓</a></div><div><div class="price">69 <span>CAD</span></div><div class="checkout" id="paymentOptions"><button type="button" id="stripe" disabled>Pay with Stripe</button><button type="button" id="paypal" disabled>Pay with PayPal</button></div><p class="checkoutStatus" id="checkoutStatus" role="status">Checkout opens at launch.</p><div class="support"><a id="guide" hidden>Operation manual ↗</a><a id="support" hidden>Contact OneKey Audio</a></div></div></article>
+</section>
+
+<section id="specs" class="panel specs" aria-labelledby="specsTitle">
+  <div>
+    <h2 id="specsTitle">System requirements</h2>
+    <p>TuneOut 0.3.11 runs as a 64-bit VST3 instrument. You’ll need a DAW that supports VST3 instruments on your operating system.</p>
+  </div>
+  <div class="spec-columns">
+    <div>
+      <h3>Windows x64</h3>
+      <p>Windows 11 is recommended. The Moiré visualizer uses the Microsoft Edge WebView2 Runtime.</p>
+    </div>
+    <div>
+      <h3>Linux x86-64</h3>
+      <p>Requires glibc 2.38 or newer and libstdc++ with <code>GLIBCXX_3.4.32</code> or newer. The editor uses X11 or XWayland, FreeType and Fontconfig. Moiré requires GTK 3 and WebKitGTK 4.1.</p>
+    </div>
+    <div>
+      <h3>Suggested minimum hardware</h3>
+      <p>Intel Core i5 (8th generation) or AMD Ryzen 3000 series, 8 GB RAM and 100 MB free for TuneOut. Start with a 256-sample audio buffer.</p>
+    </div>
+    <div>
+      <h3>Recommended hardware</h3>
+      <p>A modern 6–8 core Intel Core or AMD Ryzen CPU, 16 GB RAM and an SSD. Try a 128-sample buffer for live playing or 256–512 samples for larger sessions.</p>
+    </div>
+  </div>
+  <p>Hardware figures are starting points. Use your DAW’s requirements if they’re higher. Larger gear networks and sample-heavy patches can need more CPU and memory.</p>
+  <div>
+    <h3>Synth specifications</h3>
+    <dl class="spec-list">
+      <dt>Polyphony</dt><dd>Mono or poly mode. Up to 10 held notes and 10 release tails per instance.</dd>
+      <dt>Gear network</dt><dd>No fixed gear count cap. 1–15,015 teeth per gear, with stepped or continuous tooth sweeps.</dd>
+      <dt>Sound sources</dt><dd>Sine/shaped, triangle, sawtooth, square and Clockwork oscillators, plus filtered noise and imported samples.</dd>
+      <dt>FM</dt><dd>115 modes including Direct. Audio-rate gear-to-gear FM with one source per receiver, branching and chaining, and an index from 0 to 8.</dd>
+      <dt>ADSLR</dt><dd>Three envelopes per gear for volume, modulation and auxiliary routing, with editable curves, sustain loops and host-bar sync.</dd>
+      <dt>Ratio delay</dt><dd>Time in seconds or fractions of the host bar. Up to 32 seconds and 95% feedback, with high-pass and low-pass filters and a draggable echo overlay.</dd>
+      <dt>Tuning</dt><dd>Adaptive just intonation, 1–99 equal divisions of an octave or another period, <code>.scl</code>, <code>.kbm</code> and <code>.tun</code> import, and a reference range of 0.5–2,000 Hz.</dd>
+      <dt>Samples</dt><dd>WAV, AIFF, FLAC and Ogg import. Mono or stereo playback, adjustable root note and loop points, up to 180 seconds per sample.</dd>
+      <dt>Performance</dt><dd>Host MIDI input, sustain pedal, MIDI Learn, glissando, on-screen keyboard, timed modulation and Aux ADSR routing on supported controls.</dd>
+      <dt>Spatial and visual</dt><dd>Per-gear pan, height and orbit. Moiré, Steampunk and Neon visuals with detached and fullscreen views.</dd>
+      <dt>Presets</dt><dd>16 factory sounds, user <code>.cog</code> presets, <code>.cogpack</code> bank import and preset crossfades.</dd>
+      <dt>Audio and MIDI I/O</dt><dd>Mono or stereo audio output and host MIDI input.</dd>
+    </dl>
+  </div>
 </section>
 </main>
 <footer><div class="wrap"><span><strong>OneKey Audio</strong> · OneKey Vision · OneKey Idea · OneKey Future</span><span>OneKey / Wonky Sound</span></div></footer>
