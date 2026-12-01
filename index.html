@@ -38,6 +38,12 @@ h2,h3{font-weight:590;line-height:1.15;letter-spacing:-.025em}
 .hero{padding:clamp(1.25rem,4vw,3.5rem) 0 0;gap:var(--row-gap);margin-bottom:var(--row-gap)}
 .hero-copy{padding:clamp(1.4rem,4.5vw,3.4rem)}
 .hero-copy .lead{font-weight:560}
+.hero-heading{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem)}
+.hero-screenshot{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(9rem,17vw,12rem);object-fit:contain;justify-self:end;border-radius:8px}
+@media(max-width:760px){
+  .hero-heading{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero-screenshot{justify-self:start;max-height:none;width:min(100%,28rem);margin-bottom:1rem}
+}
 .hero-copy p:last-of-type{max-width:none;font-size:clamp(1.06rem,1.65vw,1.2rem)}
 .watch-heading,.section-intro,.demo,.buy,.specs{padding:var(--panel-padding)}
 .hero .watch p{margin:.85rem var(--panel-padding)}
@@ -92,13 +98,12 @@ section{margin-bottom:var(--row-gap)}
 <main id="main" class="wrap">
 <!-- Edit the public copy in this HTML. The checkout configuration is near the end. -->
 <div class="hero" id="top">
-<div class="panel hero-copy"><span class="label">OneKey Audio · VST3 instrument</span><h1>TuneOut</h1><p class="lead">Turn On, Drop In, TuneOut.</p><p>TuneOut is the worlds first Gear based FM synthesizer. Developed over three years, TuneOut attempts to break every rule in the book. From Physics Equation bassed FM, to ADSR with extra loop functions, Adaptive Just Intonation, Fractional and rational delays, ability to load any tuning file to play in weird wonky microtonal tunings. Explore all the key features of TuneOut below the video!</p><div class="actions"><a class="button primary" href="#watch">Watch the promo</a><a class="button primary" href="https://onekeyaudio.itch.io/tuneout/purchase">Buy Now</a><a class="button" href="#lab">Explore TuneOut</a></div></div>
+<div class="panel hero-copy"><div class="hero-heading"><div><span class="label">OneKey Audio · VST3 instrument</span><h1>TuneOut</h1><p class="lead">Turn On, Drop In, TuneOut.</p></div><img class="hero-screenshot" src="screenshot1.png" width="1182" height="823" alt="TuneOut VST3 interface showing the FM gear train, envelopes and keyboard"></div><p>TuneOut is the worlds first Gear based FM synthesizer. Developed over three years, TuneOut attempts to break every rule in the book. From Physics Equation bassed FM, to ADSR with extra loop functions, Adaptive Just Intonation, Fractional and rational delays, ability to load any tuning file to play in weird wonky microtonal tunings. Explore all the key features of TuneOut below the video!</p><div class="actions"><a class="button primary" href="#watch">Watch the promo</a><a class="button primary" href="https://onekeyaudio.itch.io/tuneout/purchase">Buy Now</a><a class="button" href="#lab">Explore TuneOut</a></div></div>
 <article id="watch" class="panel watch" aria-labelledby="watchTitle"><div class="watch-heading"><span class="label">OneKey Sounding</span><h2 id="watchTitle">Watch TuneOut</h2></div><div class="player" id="player"><button class="poster" type="button" id="loadVideo"><span>▶ Play the promo</span></button></div><p><a href="https://www.youtube.com/watch?v=wPiRGqrFNJc" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
 </div>
 
 <section id="lab" aria-labelledby="labTitle">
-<div class="panel section-intro"><h2 id="labTitle">Sound lab</h2><p>Start with a gear and follow the sound from the crank to tuning, envelopes, FM and echoes.</p></div>
-<div class="audio-bar"><span class="readout" id="audioStatus" role="status">Sound is off. Choose a demo to start.</span><button class="global-stop" id="stopAll" type="button" disabled>Stop audio</button></div>
+<div class="panel section-intro"><h2 id="labTitle">Start Your Engines...</h2><p>Explore the unique features of TuneOut below.</p></div>
 <div class="labs">
 
 <article class="panel demo" id="gearSandbox">
@@ -1311,20 +1316,16 @@ const waveGetRenderTarget=()=>({canvas,ctx}),ensureWaveControls=()=>{};
   const num = (id, fallback) => $(id).value === "" ? fallback : Number($(id).value);
   const ease = x => x*x*(3-2*x);
   let audio, master, current, request = 0;
-  const status = $("audioStatus");
   const buttons = [...document.querySelectorAll("[data-play]")];
   const demoBuilders={};
 
   function updateTransport() {
-    $("stopAll").disabled = !current;
     for (const button of buttons) {
       button.dataset.label ||= button.textContent;
       const active = current?.id === button.dataset.play;
       button.textContent = active ? "Stop" : button.dataset.label;
       button.setAttribute("aria-pressed", String(active));
     }
-    const labels = {edo:"Microtonal chord playing", tune:"Chord playing", aux:"Envelope playing", gear:"Gear train playing", fm:"FM equation playing"};
-    status.textContent = current ? labels[current.id] : "Sound is off. Choose a demo to start.";
     window.dispatchEvent(new CustomEvent("tuneout:transport",{detail:current?.id??null}));
   }
 
@@ -1392,7 +1393,6 @@ const waveGetRenderTarget=()=>({canvas,ctx}),ensureWaveControls=()=>{};
     return osc;
   }
 
-  $("stopAll").onclick = stop;
   window.addEventListener("tuneout:stop", stop);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
