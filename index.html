@@ -89,6 +89,12 @@ section{margin-bottom:var(--row-gap)}
   .spec-list dd+dt{margin-top:.5rem}
 }
 
+/* Show the app before the promo player is opened. */
+.hero .watch .poster{position:relative;background:#050b08}
+.hero .watch .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero .watch .poster span{position:relative;box-shadow:0 3px 20px #000a}
+.hero .watch .poster:hover span{background:var(--mint);color:var(--ink)}
+.hero .watch .poster:focus-visible{outline-offset:-4px}
 </style>
 </head>
 <body>
@@ -99,7 +105,10 @@ section{margin-bottom:var(--row-gap)}
 <!-- Edit the public copy in this HTML. The checkout configuration is near the end. -->
 <div class="hero" id="top">
 <div class="panel hero-copy"><div class="hero-heading"><div><span class="label">OneKey Audio · VST3 instrument</span><h1>TuneOut</h1><p class="lead">Turn On, Drop In, TuneOut.</p></div><img class="hero-screenshot" src="screenshot1.png" width="1182" height="823" alt="TuneOut VST3 interface showing the FM gear train, envelopes and keyboard"></div><p>TuneOut is the worlds first Gear based FM synthesizer. Developed over three years, TuneOut attempts to break every rule in the book. From Physics Equation bassed FM, to ADSR with extra loop functions, Adaptive Just Intonation, Fractional and rational delays, ability to load any tuning file to play in weird wonky microtonal tunings. Explore all the key features of TuneOut below the video!</p><div class="actions"><a class="button primary" href="#watch">Watch the promo</a><a class="button primary" href="https://onekeyaudio.itch.io/tuneout/purchase">Buy Now</a><a class="button" href="#lab">Explore TuneOut</a></div></div>
-<article id="watch" class="panel watch" aria-labelledby="watchTitle"><div class="watch-heading"><span class="label">OneKey Sounding</span><h2 id="watchTitle">Watch TuneOut</h2></div><div class="player" id="player"><button class="poster" type="button" id="loadVideo"><span>▶ Play the promo</span></button></div><p><a href="https://www.youtube.com/watch?v=wPiRGqrFNJc" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article id="watch" class="panel watch" aria-labelledby="watchTitle"><div class="watch-heading"><span class="label">OneKey Sounding</span><h2 id="watchTitle">Watch TuneOut</h2></div><div class="player" id="player"><button class="poster" type="button" id="loadVideo">
+  <img src="screenshot1.png" alt="" width="1182" height="823">
+  <span>▶ Play the promo</span>
+</button></div><p><a href="https://www.youtube.com/watch?v=wPiRGqrFNJc" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
 </div>
 
 <section id="lab" aria-labelledby="labTitle">
